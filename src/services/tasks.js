@@ -23,7 +23,7 @@ export async function getTask(ownerId, id) {
 /**
  * Rule: a due date may not be in the past (today is fine).
  * @param {number} ownerId
- * @param {{ title: string, due: string | null }} dto  the checked request
+ * @param {{ title: string, due: string | null, priority: 'low' | 'normal' | 'high' }} dto  the checked request
  * @param {Date} now
  * @returns {Promise<TaskResult>}
  */

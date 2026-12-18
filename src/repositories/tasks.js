@@ -5,8 +5,7 @@ import { query } from '../db.js';
 import { fromTaskRow, dueAtFromText } from '../shapes/task-model.js';
 
 // The columns every query reads. A column that is not listed here never leaves the database.
-// TODO(priority): add priority to this list.
-const COLUMNS = 'id, owner_id, title, due_at, status, created_at';
+const COLUMNS = 'id, owner_id, title, due_at, status, created_at, priority';
 
 /**
  * @param {number} ownerId
@@ -29,14 +28,13 @@ export async function findById(ownerId, id) {
 
 /**
  * @param {number} ownerId
- * @param {{ title: string, due: string | null }} dto  the checked request
+ * @param {{ title: string, due: string | null, priority: 'low' | 'normal' | 'high' }} dto  the checked request
  * @returns {Promise<import('../shapes/task-model.js').Task>}
  */
 export async function insert(ownerId, dto) {
-  // TODO(priority): write the priority too: add the column to the INSERT, add $4, pass dto.priority.
   const result = await query(
-    `INSERT INTO tasks (owner_id, title, due_at) VALUES ($1, $2, $3) RETURNING ${COLUMNS}`,
-    [ownerId, dto.title, dueAtFromText(dto.due)],
+    `INSERT INTO tasks (owner_id, title, due_at, priority) VALUES ($1, $2, $3, $4) RETURNING ${COLUMNS}`,
+    [ownerId, dto.title, dueAtFromText(dto.due), dto.priority],
   );
   return fromTaskRow(result.rows[0]);
 }

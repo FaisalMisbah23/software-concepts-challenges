@@ -4,11 +4,11 @@
 // It does not touch a database, a clock or a network.
 
 // The only fields a create request may carry.
-// TODO(priority): add 'priority' to this list.
-const ALLOWED_FIELDS = ['title', 'due'];
+const ALLOWED_FIELDS = ['title', 'due', 'priority'];
+const ALLOWED_PRIORITIES = ['low', 'normal', 'high'];
 
 /**
- * @typedef {{ title: string, due: string | null }} CreateTaskDto
+ * @typedef {{ title: string, due: string | null, priority: 'low' | 'normal' | 'high' }} CreateTaskDto
  * @param {unknown} body  whatever the browser sent, parsed from JSON
  * @returns {{ ok: true, value: CreateTaskDto } | { ok: false, errors: string[] }}
  */
@@ -34,12 +34,17 @@ export function fromCreateTaskRequest(body) {
     else errors.push('due must be a date like 2026-11-02');
   }
 
-  // TODO(priority): priority is optional. If it is missing, the value is 'normal'.
-  // If it is there and is not 'low', 'normal' or 'high', add the error
-  // 'priority must be low, normal or high'. Return it in value: { title, due, priority }.
+  let priority = 'normal';
+  if (record.priority !== undefined) {
+    if (typeof record.priority === 'string' && ALLOWED_PRIORITIES.includes(record.priority)) {
+      priority = record.priority;
+    } else {
+      errors.push('priority must be low, normal or high');
+    }
+  }
 
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, value: { title, due } };
+  return { ok: true, value: { title, due, priority } };
 }
 
 // 2026-02-30 matches the pattern of a date, but there is no 30 February.

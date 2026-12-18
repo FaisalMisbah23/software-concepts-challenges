@@ -25,7 +25,7 @@ export function toTaskResponse(task, now) {
     done: task.done,
     due: task.dueAt ? task.dueAt.toISOString().slice(0, 10) : null,
     dueIn: task.dueAt ? describeDays(dayNumber(task.dueAt) - dayNumber(now)) : null,
-    // TODO(priority): send the priority: priority: task.priority,
+    priority: task.priority,
   };
 }
 

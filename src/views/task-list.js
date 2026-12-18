@@ -12,10 +12,10 @@ function escapeHtml(value) {
 /** @param {ReturnType<typeof import('../shapes/task-response.js').toTaskResponse>} task */
 function renderTask(task) {
   const due = task.due ? ` - due ${escapeHtml(task.due)} (${escapeHtml(task.dueIn)})` : '';
-  // TODO(priority): show the priority next to the title.
+  const priority = task.priority ? ` [${escapeHtml(task.priority)}]` : '';
   const state = task.done ? ' [done]' : '';
   const buttons = task.done ? '' : `<button data-done="${task.id}">Done</button> `;
-  return `<li>${escapeHtml(task.title)}${due}${state}
+  return `<li>${escapeHtml(task.title)}${priority}${due}${state}
     ${buttons}<button data-generate="${task.id}">Generate</button>
     <span class="answer" id="answer-${task.id}"></span></li>`;
 }

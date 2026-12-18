@@ -9,6 +9,7 @@
  * @property {string} title
  * @property {Date | null} dueAt
  * @property {boolean} done
+ * @property {'low' | 'normal' | 'high'} priority
  * @property {Date} createdAt
  */
 
@@ -20,6 +21,7 @@
  * @property {string} title
  * @property {Date | null} due_at
  * @property {'open' | 'done'} status
+ * @property {'low' | 'normal' | 'high'} priority
  * @property {Date} created_at
  */
 
@@ -35,8 +37,8 @@ export function fromTaskRow(row) {
     title: row.title,
     dueAt: row.due_at,
     done: row.status === 'done',
+    priority: row.priority,
     createdAt: row.created_at,
-    // TODO(priority): carry the priority: priority: row.priority,
   };
 }
 
